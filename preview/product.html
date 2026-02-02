@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product - Bloomscape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__wrapper">
+      <div class="header__left">
+        <button class="header__menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span>
+          <span></span>
+        </button>
+        <a href="index.html" class="header__logo">Bloomscape</a>
+      </div>
+      <nav class="header__nav">
+        <a href="shop.html">Shop All</a>
+        <a href="collections/indoor.html">Indoor Plants</a>
+        <a href="collections/outdoor.html">Outdoor Plants</a>
+        <a href="collections/succulents.html">Succulents</a>
+        <a href="bundles.html">Bundles</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header__right">
+        <button class="header__icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+        <button class="header__icon-btn header__cart-btn" id="cartBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="header__cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-menu__nav">
+      <a href="shop.html">Shop All</a>
+      <a href="collections/indoor.html">Indoor Plants</a>
+      <a href="collections/outdoor.html">Outdoor Plants</a>
+      <a href="collections/succulents.html">Succulents</a>
+      <a href="bundles.html">Bundles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+
+  <!-- Product Page -->
+  <main class="product-page">
+    <div class="container">
+      <div class="product-layout">
+        <!-- Gallery -->
+        <div class="product-gallery">
+          <div class="product-gallery__main">
+            <img id="mainImage" src="" alt="">
+          </div>
+          <div class="product-gallery__thumbs" id="thumbs">
+            <!-- Thumbnails loaded via JS -->
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+          <div class="product-info__breadcrumb">
+            <a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="productCategory">Plants</span>
+          </div>
+
+          <h1 class="product-info__title" id="productTitle">Product Name</h1>
+
+          <div class="product-info__rating">
+            <span class="product-info__stars" id="productStars">★★★★★</span>
+            <span class="product-info__reviews" id="productReviews">(0 reviews)</span>
+          </div>
+
+          <div class="product-info__price" id="productPrice">$0.00</div>
+
+          <p class="product-info__description" id="productDescription">
+            Product description goes here.
+          </p>
+
+          <div class="product-options">
+            <span class="product-options__label">Size</span>
+            <div class="product-options__sizes">
+              <button class="size-btn active">Small</button>
+              <button class="size-btn">Medium</button>
+              <button class="size-btn">Large</button>
+            </div>
+          </div>
+
+          <div class="product-actions">
+            <div class="quantity-selector">
+              <button onclick="updateQty(-1)">−</button>
+              <span id="qty">1</span>
+              <button onclick="updateQty(1)">+</button>
+            </div>
+            <button class="btn btn--primary" id="addToCartBtn">Add to Cart</button>
+          </div>
+
+          <!-- Accordion -->
+          <div class="product-accordion">
+            <div class="accordion-item active">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Description <span>+</span>
+              </button>
+              <div class="accordion-content" id="accordionDesc">
+                Full product description with care details.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Care Instructions <span>+</span>
+              </button>
+              <div class="accordion-content" id="accordionCare">
+                <strong>Light:</strong> Bright indirect light<br>
+                <strong>Water:</strong> Weekly, when top inch is dry<br>
+                <strong>Humidity:</strong> Average to high
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Shipping & Returns <span>+</span>
+              </button>
+              <div class="accordion-content">
+                Free shipping on orders over $75. Plants are carefully packaged to ensure they arrive healthy. 30-day return policy for any issues.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <section class="products-section" style="padding-top: var(--spacing-3xl);">
+        <div class="products-section__header">
+          <h2 class="products-section__title">You May Also Like</h2>
+          <a href="shop.html" class="products-section__link">View all</a>
+        </div>
+        <div class="product-grid" id="relatedProducts"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">Bloomscape</a>
+          <p class="footer__tagline">Bringing nature indoors since 2018.</p>
+        </div>
+        <nav class="footer__nav">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Plants</a></li>
+            <li><a href="collections/indoor.html">Indoor Plants</a></li>
+            <li><a href="collections/outdoor.html">Outdoor Plants</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2024 Bloomscape. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close" id="cartClose">×</button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems"></div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <a href="checkout.html" class="btn btn--primary btn--full">Checkout</a>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    let currentProduct = null;
+    let quantity = 1;
+
+    // Get product ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = parseInt(urlParams.get('id')) || 1;
+
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Cart drawer
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartClose = document.getElementById('cartClose');
+    const overlay = document.getElementById('overlay');
+
+    cartBtn.addEventListener('click', () => {
+      cartDrawer.classList.add('active');
+      overlay.classList.add('active');
+    });
+    cartClose.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+    overlay.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+
+    // Load product
+    function loadProduct() {
+      if (typeof products !== 'undefined') {
+        currentProduct = products.find(p => p.id === productId) || products[0];
+
+        document.title = `${currentProduct.title} - Bloomscape`;
+        document.getElementById('productTitle').textContent = currentProduct.title;
+        document.getElementById('productPrice').textContent = `$${currentProduct.price}`;
+        document.getElementById('productDescription').textContent = currentProduct.description || 'Beautiful, healthy plant perfect for your home.';
+        document.getElementById('mainImage').src = currentProduct.image;
+        document.getElementById('mainImage').alt = currentProduct.title;
+
+        // Rating
+        if (currentProduct.reviews) {
+          const stars = '★'.repeat(Math.round(currentProduct.reviews.average)) + '☆'.repeat(5 - Math.round(currentProduct.reviews.average));
+          document.getElementById('productStars').textContent = stars;
+          document.getElementById('productReviews').textContent = `(${currentProduct.reviews.count} reviews)`;
+        }
+
+        // Thumbnails
+        if (currentProduct.images && currentProduct.images.length > 1) {
+          const thumbs = document.getElementById('thumbs');
+          thumbs.innerHTML = currentProduct.images.map((img, i) => `
+            <div class="product-gallery__thumb ${i === 0 ? 'active' : ''}" onclick="changeImage('${img}', this)">
+              <img src="${img}" alt="${currentProduct.title}">
+            </div>
+          `).join('');
+        }
+
+        // Care info
+        if (currentProduct.care) {
+          document.getElementById('accordionCare').innerHTML = `
+            <strong>Light:</strong> ${currentProduct.care.light}<br>
+            <strong>Water:</strong> ${currentProduct.care.water}<br>
+            <strong>Difficulty:</strong> ${currentProduct.care.difficulty}
+          `;
+        }
+
+        // Related products
+        const related = products.filter(p => p.id !== productId).slice(0, 4);
+        document.getElementById('relatedProducts').innerHTML = related.map(p => createProductCard(p)).join('');
+      }
+    }
+
+    function changeImage(src, thumb) {
+      document.getElementById('mainImage').src = src;
+      document.querySelectorAll('.product-gallery__thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    }
+
+    function updateQty(delta) {
+      quantity = Math.max(1, quantity + delta);
+      document.getElementById('qty').textContent = quantity;
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('active');
+    }
+
+    // Add to cart
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+      if (currentProduct && typeof addToCart === 'function') {
+        for (let i = 0; i < quantity; i++) {
+          addToCart(currentProduct.id);
+        }
+      }
+    });
+
+    function createProductCard(product) {
+      const badge = product.badge ? `<span class="product-card__badge">${product.badge}</span>` : '';
+      const rating = product.reviews ? product.reviews.average : 4.5;
+      return `
+        <article class="product-card">
+          <div class="product-card__image">
+            <img src="${product.image}" alt="${product.title}" loading="lazy">
+            ${badge}
+          </div>
+          <div class="product-card__content">
+            <h3 class="product-card__title">
+              <a href="product.html?id=${product.id}">${product.title}</a>
+            </h3>
+            <div class="product-card__meta">
+              <span class="product-card__price">$${product.price}</span>
+              <span class="product-card__rating"><span class="product-card__stars">★</span> ${rating}</span>
+            </div>
+            <button class="product-card__add" onclick="addToCart(${product.id})">Add to Cart</button>
+          </div>
+        </article>
+      `;
+    }
+
+    // Size buttons
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', loadProduct);
+  </script>
+</body>
+</html>

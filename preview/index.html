@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloomscape — Premium Indoor & Outdoor Plants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__wrapper">
+      <div class="header__left">
+        <button class="header__menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span>
+          <span></span>
+        </button>
+        <a href="index.html" class="header__logo">Bloomscape</a>
+      </div>
+
+      <nav class="header__nav">
+        <a href="shop.html">Shop All</a>
+        <a href="collections/indoor-plants.html">Indoor Plants</a>
+        <a href="collections/easy-care.html">Easy Care</a>
+        <a href="collections/pet-friendly.html">Pet Friendly</a>
+        <a href="bundles.html">Bundles</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header__right">
+        <button class="header__icon-btn" id="searchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+        <button class="header__icon-btn header__cart-btn" id="cartBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="header__cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-menu__nav">
+      <a href="shop.html">Shop All</a>
+      <a href="collections/indoor-plants.html">Indoor Plants</a>
+      <a href="collections/easy-care.html">Easy Care</a>
+      <a href="collections/pet-friendly.html">Pet Friendly</a>
+      <a href="collections/low-light.html">Low Light</a>
+      <a href="collections/large-plants.html">Large Plants</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero__background">
+      <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=1920&q=80" alt="Beautiful indoor plants">
+    </div>
+    <div class="container">
+      <div class="hero__content">
+        <span class="hero__eyebrow">New Season Collection</span>
+        <h1 class="hero__title">Transform Your Space with Living Beauty</h1>
+        <p class="hero__subtitle">Discover our curated collection of premium indoor and outdoor plants, each hand-selected to bring life and tranquility to your home.</p>
+        <a href="shop.html" class="btn btn--primary">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories">
+    <div class="container">
+      <div class="categories__header">
+        <h2 class="categories__title">Shop by Category</h2>
+        <p class="categories__subtitle">Find the perfect plant for every space and lifestyle</p>
+      </div>
+
+      <div class="categories__grid">
+        <article class="category-card">
+          <div class="category-card__image">
+            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&q=80" alt="Indoor Plants">
+          </div>
+          <div class="category-card__content">
+            <h3 class="category-card__title">Indoor Plants</h3>
+            <span class="category-card__count">45 products</span>
+          </div>
+          <a href="collections/indoor-plants.html" class="category-card__link" aria-label="Shop Indoor Plants"></a>
+        </article>
+
+        <article class="category-card">
+          <div class="category-card__image">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600&q=80" alt="Easy Care Plants">
+          </div>
+          <div class="category-card__content">
+            <h3 class="category-card__title">Easy Care</h3>
+            <span class="category-card__count">32 products</span>
+          </div>
+          <a href="collections/easy-care.html" class="category-card__link" aria-label="Shop Easy Care Plants"></a>
+        </article>
+
+        <article class="category-card">
+          <div class="category-card__image">
+            <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=600&q=80" alt="Pet Friendly Plants">
+          </div>
+          <div class="category-card__content">
+            <h3 class="category-card__title">Pet Friendly</h3>
+            <span class="category-card__count">28 products</span>
+          </div>
+          <a href="collections/pet-friendly.html" class="category-card__link" aria-label="Shop Pet Friendly Plants"></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="products-section">
+    <div class="container">
+      <div class="products-section__header">
+        <h2 class="products-section__title">Best Sellers</h2>
+        <a href="shop.html" class="products-section__link">View all</a>
+      </div>
+
+      <div class="product-grid" id="featuredProducts">
+        <!-- Products loaded via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="testimonials__header">
+        <h2 class="testimonials__title">What Our Customers Say</h2>
+        <p class="testimonials__subtitle">Join thousands of happy plant parents</p>
+      </div>
+
+      <div class="testimonials__grid">
+        <article class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">"The quality of plants from Bloomscape is incredible. My Monstera arrived in perfect condition and has been thriving ever since!"</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah M.">
+            </div>
+            <div>
+              <div class="testimonial-card__name">Sarah M.</div>
+              <div class="testimonial-card__date">Verified Buyer</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">"Best plant shopping experience ever! The care instructions included were so helpful for a beginner like me."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James K.">
+            </div>
+            <div>
+              <div class="testimonial-card__name">James K.</div>
+              <div class="testimonial-card__date">Verified Buyer</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">"Fast shipping and beautiful packaging. The plants were well-protected and arrived looking amazing. Highly recommend!"</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Emily R.">
+            </div>
+            <div>
+              <div class="testimonial-card__name">Emily R.</div>
+              <div class="testimonial-card__date">Verified Buyer</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals Section -->
+  <section class="products-section">
+    <div class="container">
+      <div class="products-section__header">
+        <h2 class="products-section__title">New Arrivals</h2>
+        <a href="shop.html" class="products-section__link">View all</a>
+      </div>
+
+      <div class="product-grid" id="newArrivals">
+        <!-- Products loaded via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter__inner">
+        <h2 class="newsletter__title">Join the Plant Family</h2>
+        <p class="newsletter__text">Subscribe for exclusive offers, plant care tips, and early access to new arrivals.</p>
+        <form class="newsletter__form" id="newsletterForm">
+          <input type="email" class="newsletter__input" placeholder="Enter your email" required>
+          <button type="submit" class="btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">Bloomscape</a>
+          <p class="footer__tagline">Bringing nature indoors since 2018.</p>
+        </div>
+
+        <nav class="footer__nav">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Plants</a></li>
+            <li><a href="collections/indoor-plants.html">Indoor Plants</a></li>
+            <li><a href="collections/easy-care.html">Easy Care</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__nav">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__nav">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2024 Bloomscape. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close" id="cartClose" aria-label="Close cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems">
+      <!-- Cart items loaded via JS -->
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <a href="checkout.html" class="btn btn--primary btn--full">Checkout</a>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.classList.toggle('menu-open');
+    });
+
+    // Cart drawer
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartClose = document.getElementById('cartClose');
+    const overlay = document.getElementById('overlay');
+
+    function openCart() {
+      cartDrawer.classList.add('active');
+      overlay.classList.add('active');
+      document.body.classList.add('drawer-open');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.classList.remove('drawer-open');
+    }
+
+    cartBtn.addEventListener('click', openCart);
+    cartClose.addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+
+    // Load products
+    function loadProducts() {
+      const featuredGrid = document.getElementById('featuredProducts');
+      const newArrivalsGrid = document.getElementById('newArrivals');
+
+      if (typeof products !== 'undefined' && products.length > 0) {
+        const featured = products.slice(0, 4);
+        const newArrivals = products.slice(4, 8);
+
+        featuredGrid.innerHTML = featured.map(p => createProductCard(p)).join('');
+        newArrivalsGrid.innerHTML = newArrivals.map(p => createProductCard(p)).join('');
+      }
+    }
+
+    function createProductCard(product) {
+      const badge = product.badge ? `<span class="product-card__badge">${product.badge}</span>` : '';
+      const rating = product.reviews ? product.reviews.average : 4.5;
+      const reviewCount = product.reviews ? product.reviews.count : 0;
+
+      return `
+        <article class="product-card">
+          <div class="product-card__image">
+            <img src="${product.image}" alt="${product.title}" loading="lazy">
+            ${badge}
+            <button class="product-card__wishlist" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="product-card__content">
+            <h3 class="product-card__title">
+              <a href="product.html?id=${product.id}">${product.title}</a>
+            </h3>
+            <div class="product-card__meta">
+              <span class="product-card__price">$${product.price}</span>
+              <span class="product-card__rating">
+                <span class="product-card__stars">★</span> ${rating}
+              </span>
+            </div>
+            <button class="product-card__add" onclick="addToCart(${product.id})">Add to Cart</button>
+          </div>
+        </article>
+      `;
+    }
+
+    // Toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('active');
+      setTimeout(() => toast.classList.remove('active'), 3000);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', loadProducts);
+  </script>
+</body>
+</html>

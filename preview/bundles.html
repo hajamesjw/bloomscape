@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Bundles - Bloomscape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__wrapper">
+      <div class="header__left">
+        <button class="header__menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span>
+          <span></span>
+        </button>
+        <a href="index.html" class="header__logo">Bloomscape</a>
+      </div>
+      <nav class="header__nav">
+        <a href="shop.html">Shop All</a>
+        <a href="collections/indoor-plants.html">Indoor Plants</a>
+        <a href="collections/easy-care.html">Easy Care</a>
+        <a href="collections/pet-friendly.html">Pet Friendly</a>
+        <a href="bundles.html" class="active">Bundles</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header__right">
+        <button class="header__icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+        <button class="header__icon-btn header__cart-btn" id="cartBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="header__cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-menu__nav">
+      <a href="shop.html">Shop All</a>
+      <a href="collections/indoor-plants.html">Indoor Plants</a>
+      <a href="collections/easy-care.html">Easy Care</a>
+      <a href="collections/pet-friendly.html">Pet Friendly</a>
+      <a href="bundles.html">Bundles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Plant Bundles</span>
+      </nav>
+      <h1>Plant Bundles</h1>
+      <p>Save more when you buy together. Curated collections for every space and skill level.</p>
+    </div>
+  </section>
+
+  <!-- Bundles Grid -->
+  <section class="bundles-section">
+    <div class="container">
+      <div class="bundles-grid" id="bundlesGrid">
+        <!-- Bundles rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">Bloomscape</a>
+          <p class="footer__tagline">Bringing nature indoors since 2018. We believe everyone deserves to live surrounded by beautiful plants.</p>
+        </div>
+        <nav class="footer__nav">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Plants</a></li>
+            <li><a href="collections/indoor-plants.html">Indoor Plants</a></li>
+            <li><a href="collections/easy-care.html">Easy Care</a></li>
+            <li><a href="bundles.html">Plant Bundles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2024 Bloomscape. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close" id="cartClose">×</button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems"></div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <a href="checkout.html" class="btn btn--primary btn--full">Checkout</a>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Cart drawer
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartClose = document.getElementById('cartClose');
+    const overlay = document.getElementById('overlay');
+
+    cartBtn.addEventListener('click', () => {
+      cartDrawer.classList.add('active');
+      overlay.classList.add('active');
+    });
+    cartClose.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+    overlay.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+
+    // Bundles data
+    const bundlesData = [
+      {
+        id: 'starter-bundle',
+        title: 'Starter Bundle',
+        description: 'Perfect for beginners! Three easy-care plants that thrive with minimal attention.',
+        image: 'https://images.unsplash.com/photo-1463320726281-696a485928c7?w=600&q=80',
+        products: [1, 2, 3],
+        originalPrice: 147,
+        bundlePrice: 119,
+        savings: 28
+      },
+      {
+        id: 'pet-friendly-bundle',
+        title: 'Pet-Friendly Bundle',
+        description: 'Safe for your furry friends! Beautiful plants that are non-toxic to cats and dogs.',
+        image: 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=600&q=80',
+        products: [4, 5, 6],
+        originalPrice: 165,
+        bundlePrice: 135,
+        savings: 30
+      },
+      {
+        id: 'low-light-bundle',
+        title: 'Low Light Bundle',
+        description: 'Perfect for apartments and offices with limited natural light.',
+        image: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&q=80',
+        products: [2, 7, 8],
+        originalPrice: 156,
+        bundlePrice: 125,
+        savings: 31
+      }
+    ];
+
+    function addBundle(bundleId) {
+      const bundle = bundlesData.find(b => b.id === bundleId);
+      if (!bundle) return;
+
+      bundle.products.forEach(productId => {
+        addToCart(productId);
+      });
+
+      showToast(`${bundle.title} added to cart!`);
+    }
+
+    function renderBundles() {
+      const grid = document.getElementById('bundlesGrid');
+
+      grid.innerHTML = bundlesData.map(bundle => {
+        const bundleProducts = bundle.products.map(id => products.find(p => p.id === id)).filter(p => p);
+
+        return `
+          <div class="bundle-card">
+            <div class="bundle-card__image">
+              <img src="${bundle.image}" alt="${bundle.title}">
+              <span class="bundle-card__badge">Save $${bundle.savings}</span>
+            </div>
+            <div class="bundle-card__content">
+              <h2 class="bundle-card__title">${bundle.title}</h2>
+              <p class="bundle-card__description">${bundle.description}</p>
+
+              <div class="bundle-card__products">
+                ${bundleProducts.map(product => `
+                  <div class="bundle-card__product">
+                    <img src="${product.image}" alt="${product.title}">
+                  </div>
+                `).join('')}
+              </div>
+
+              <p class="bundle-card__includes">
+                Includes: ${bundleProducts.map(p => p.title).join(', ')}
+              </p>
+
+              <div class="bundle-card__pricing">
+                <span class="bundle-card__price">$${bundle.bundlePrice}</span>
+                <span class="bundle-card__original">$${bundle.originalPrice}</span>
+              </div>
+
+              <button class="btn btn--primary btn--full" onclick="addBundle('${bundle.id}')">Add Bundle to Cart</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', renderBundles);
+  </script>
+</body>
+</html>

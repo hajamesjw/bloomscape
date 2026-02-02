@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Bloomscape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__wrapper">
+      <div class="header__left">
+        <button class="header__menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span>
+          <span></span>
+        </button>
+        <a href="index.html" class="header__logo">Bloomscape</a>
+      </div>
+      <nav class="header__nav">
+        <a href="shop.html">Shop All</a>
+        <a href="collections/indoor-plants.html">Indoor Plants</a>
+        <a href="collections/easy-care.html">Easy Care</a>
+        <a href="collections/pet-friendly.html">Pet Friendly</a>
+        <a href="bundles.html">Bundles</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header__right">
+        <button class="header__icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+        <button class="header__icon-btn header__cart-btn" id="cartBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="header__cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-menu__nav">
+      <a href="shop.html">Shop All</a>
+      <a href="collections/indoor-plants.html">Indoor Plants</a>
+      <a href="collections/easy-care.html">Easy Care</a>
+      <a href="collections/pet-friendly.html">Pet Friendly</a>
+      <a href="bundles.html">Bundles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a> / <span>FAQ</span>
+      </nav>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about ordering, shipping, and plant care.</p>
+    </div>
+  </section>
+
+  <!-- FAQ Content -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-list">
+        <!-- Shipping -->
+        <h2 class="faq-category">Shipping & Delivery</h2>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How long does shipping take?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We ship orders within 1-2 business days. Delivery typically takes 3-7 business days depending on your location. Plants are shipped early in the week to avoid sitting in transit over weekends.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do you offer free shipping?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! We offer free standard shipping on all orders over $75. Orders under $75 ship for a flat rate of $9.99.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Will my plant be safe during shipping?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely! We've perfected our packaging over years of shipping plants. Each plant is secured in a custom box with biodegradable materials. Your plant will arrive safe and sound, ready to thrive.</p>
+          </div>
+        </div>
+
+        <!-- Returns -->
+        <h2 class="faq-category">Returns & Guarantee</h2>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What is your guarantee?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We offer a 30-day guarantee on all plants. If your plant arrives damaged or dies within 30 days of delivery, we'll send you a free replacement or issue a full refund. Just send us a photo and we'll take care of the rest.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can I return a plant?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Due to the nature of live plants, we don't accept returns for change of mind. However, if your plant arrives damaged or unhealthy, we'll make it right with our 30-day guarantee.</p>
+          </div>
+        </div>
+
+        <!-- Plant Care -->
+        <h2 class="faq-category">Plant Care</h2>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            I'm new to plants. Which ones should I start with?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Welcome to plant parenthood! We recommend starting with our <a href="collections/easy-care.html">Easy Care collection</a>. Plants like Snake Plants, Pothos, and ZZ Plants are nearly indestructible and perfect for beginners.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How often should I water my plant?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>It depends on the plant! Each plant product page has specific care instructions. As a general rule, most houseplants prefer to dry out slightly between waterings. The number one cause of houseplant death is overwatering, so when in doubt, wait a few more days.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Are your plants safe for pets?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Some are, some aren't! We have a dedicated <a href="collections/pet-friendly.html">Pet-Friendly collection</a> of plants that are non-toxic to cats and dogs. Each product page also indicates whether the plant is pet-safe.</p>
+          </div>
+        </div>
+
+        <!-- Orders -->
+        <h2 class="faq-category">Orders</h2>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can I modify or cancel my order?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We process orders quickly to ensure plant freshness. If you need to modify or cancel, please contact us within 2 hours of placing your order. After that, we may not be able to make changes.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do you ship internationally?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Currently, we only ship within the continental United States. Due to agricultural regulations and the delicate nature of live plants, international shipping isn't available at this time.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact CTA -->
+      <div class="faq-cta">
+        <h3>Still have questions?</h3>
+        <p>Our plant experts are here to help.</p>
+        <a href="contact.html" class="btn btn--primary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">Bloomscape</a>
+          <p class="footer__tagline">Bringing nature indoors since 2018. We believe everyone deserves to live surrounded by beautiful plants.</p>
+        </div>
+        <nav class="footer__nav">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Plants</a></li>
+            <li><a href="collections/indoor-plants.html">Indoor Plants</a></li>
+            <li><a href="collections/easy-care.html">Easy Care</a></li>
+            <li><a href="bundles.html">Plant Bundles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2024 Bloomscape. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close" id="cartClose">×</button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems"></div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <a href="checkout.html" class="btn btn--primary btn--full">Checkout</a>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Cart drawer
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartClose = document.getElementById('cartClose');
+    const overlay = document.getElementById('overlay');
+
+    cartBtn.addEventListener('click', () => {
+      cartDrawer.classList.add('active');
+      overlay.classList.add('active');
+    });
+    cartClose.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+    overlay.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

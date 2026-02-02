@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Friendly Plants - Bloomscape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__wrapper">
+      <div class="header__left">
+        <button class="header__menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span>
+          <span></span>
+        </button>
+        <a href="../index.html" class="header__logo">Bloomscape</a>
+      </div>
+      <nav class="header__nav">
+        <a href="../shop.html">Shop All</a>
+        <a href="indoor-plants.html">Indoor Plants</a>
+        <a href="easy-care.html">Easy Care</a>
+        <a href="pet-friendly.html" class="active">Pet Friendly</a>
+        <a href="../bundles.html">Bundles</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <div class="header__right">
+        <button class="header__icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+        <button class="header__icon-btn header__cart-btn" id="cartBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="header__cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-menu__nav">
+      <a href="../shop.html">Shop All</a>
+      <a href="indoor-plants.html">Indoor Plants</a>
+      <a href="easy-care.html">Easy Care</a>
+      <a href="pet-friendly.html">Pet Friendly</a>
+      <a href="low-light.html">Low Light</a>
+      <a href="large-plants.html">Large Plants</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Page Header -->
+  <section class="shop-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">Home</a> / <a href="../shop.html">Shop</a> / <span>Pet Friendly</span>
+      </nav>
+      <h1 class="shop-header__title">Pet Friendly Plants</h1>
+      <p class="shop-header__subtitle">Safe for cats and dogs - beautiful plants your furry friends can coexist with</p>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="collection-products">
+    <div class="container">
+      <div class="collection-toolbar">
+        <span class="collection-toolbar__count" id="productCount">0 products</span>
+        <select class="collection-toolbar__sort" id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name: A-Z</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="../index.html" class="footer__logo">Bloomscape</a>
+          <p class="footer__tagline">Bringing nature indoors since 2018.</p>
+        </div>
+        <nav class="footer__nav">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="../shop.html">All Plants</a></li>
+            <li><a href="indoor-plants.html">Indoor Plants</a></li>
+            <li><a href="easy-care.html">Easy Care</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="../about.html">About Us</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2024 Bloomscape. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close" id="cartClose">×</button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems"></div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <a href="../checkout.html" class="btn btn--primary btn--full">Checkout</a>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script>
+    const COLLECTION = 'pet-friendly';
+    let currentSort = 'featured';
+
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Cart drawer
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartClose = document.getElementById('cartClose');
+    const overlay = document.getElementById('overlay');
+
+    cartBtn.addEventListener('click', () => {
+      cartDrawer.classList.add('active');
+      overlay.classList.add('active');
+    });
+    cartClose.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+    overlay.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+
+    function renderProducts() {
+      let filtered = products.filter(p =>
+        p.category === COLLECTION ||
+        p.categories?.includes(COLLECTION) ||
+        p.petFriendly === true ||
+        p.badge === 'Pet Safe'
+      );
+
+      if (filtered.length === 0) filtered = products.slice(0, 8);
+
+      switch (currentSort) {
+        case 'price-low': filtered.sort((a, b) => a.price - b.price); break;
+        case 'price-high': filtered.sort((a, b) => b.price - a.price); break;
+        case 'name': filtered.sort((a, b) => a.title.localeCompare(b.title)); break;
+      }
+
+      document.getElementById('productCount').textContent = `${filtered.length} products`;
+      document.getElementById('productsGrid').innerHTML = filtered.map(p => createProductCard(p)).join('');
+    }
+
+    function createProductCard(product) {
+      const badge = product.badge ? `<span class="product-card__badge">${product.badge}</span>` : '';
+      const rating = product.reviews ? product.reviews.average : 4.5;
+      return `
+        <article class="product-card">
+          <div class="product-card__image">
+            <img src="${product.image}" alt="${product.title}" loading="lazy">
+            ${badge}
+          </div>
+          <div class="product-card__content">
+            <h3 class="product-card__title">
+              <a href="../product.html?id=${product.id}">${product.title}</a>
+            </h3>
+            <div class="product-card__meta">
+              <span class="product-card__price">$${product.price}</span>
+              <span class="product-card__rating"><span class="product-card__stars">★</span> ${rating}</span>
+            </div>
+            <button class="product-card__add" onclick="addToCart(${product.id})">Add to Cart</button>
+          </div>
+        </article>
+      `;
+    }
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      renderProducts();
+    });
+
+    document.addEventListener('DOMContentLoaded', renderProducts);
+  </script>
+</body>
+</html>
